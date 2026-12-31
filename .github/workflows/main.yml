@@ -19,13 +19,11 @@ jobs:
           flutter-version: '3.24.0'
           channel: 'stable'
 
-      - name: Ensure Android & Web platforms are valid
+- name: Ensure Android & Web platforms exist
         run: |
-          if [ ! -f "android/build.gradle" ] && [ ! -f "android/build.gradle.kts" ]; then
-            rm -rf android
-            flutter create . --platforms=android --no-overwrite
-          fi
-          if [ ! -f "web/index.html" ]; then
+          if [ ! -d "android" ] || [ ! -d "web" ]; then
+            flutter create . --project-name flutter_stor --platforms=android,web --no-overwrite
+          fi          if [ ! -f "web/index.html" ]; then
             rm -rf web
             flutter create . --platforms=web --no-overwrite
           fi
